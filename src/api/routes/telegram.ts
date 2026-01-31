@@ -12,13 +12,15 @@ router.post('/', async (req: Request, res: Response) => {
   }
   res.sendStatus(200);
   const body = req.body;
-  const chatId = body?.message?.chat?.id;
-  const text = body?.message?.text;
+  const msg = body?.message;
+  const chatId = msg?.chat?.id;
+  const text = msg?.text;
   if (!chatId || !text) return;
   const response = await ai.generateResponse([{ role: 'user', content: text }]);
   await axios.post(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
     chat_id: chatId,
     text: response.content,
+    reply_to_message_id: msg?.message_id,
   });
 });
 

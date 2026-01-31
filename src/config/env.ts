@@ -34,6 +34,11 @@ const envSchema = z.object({
   TELEGRAM_WEBHOOK_SECRET: z.string().optional(),
   SLACK_BOT_TOKEN: z.string().optional(),
   SLACK_SIGNING_SECRET: z.string().optional(),
+  IMAP_HOST: z.string().optional(),
+  IMAP_PORT: z.string().optional(),
+  IMAP_USER: z.string().optional(),
+  IMAP_PASS: z.string().optional(),
+  IMAP_TLS: z.string().optional(),
   
   JWT_SECRET: z.string().min(32),
   ENCRYPTION_KEY: z.string().length(64).or(z.string().length(32)), // 32 bytes hex = 64 chars, or raw 32 chars if ascii? prompt said 32 byte hex string usually.

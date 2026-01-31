@@ -28,6 +28,7 @@
     "@sentry/profiling-node": "^9.1.0",
     "axios": "^1.7.9",
     "puppeteer": "^23.8.1",
+    "imapflow": "^1.0.164",
     "bullmq": "^5.40.3",
     "compression": "^1.7.5",
     "cors": "^2.8.5",

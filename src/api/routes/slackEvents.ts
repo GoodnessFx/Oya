@@ -22,10 +22,12 @@ router.post('/', async (req: Request, res: Response) => {
   const text = event.text || '';
   if (!text) return;
   const channel = event.channel;
+  const thread = event.thread_ts || event.ts;
   const response = await ai.generateResponse([{ role: 'user', content: text }]);
   await axios.post('https://slack.com/api/chat.postMessage', {
     channel,
     text: response.content,
+    thread_ts: thread,
   }, {
     headers: { Authorization: `Bearer ${env.SLACK_BOT_TOKEN}` },
   });

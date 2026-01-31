@@ -15,6 +15,16 @@
 - Usage: `/skill browser.screenshot {"url":"https://example.com","width":1280,"height":800}`
 - What it does: captures a screenshot of the page and saves to `SCREENSHOT_DIR`.
 
+### Lead Capture
+- Name: `lead.capture`
+- Usage: `/skill lead.capture {"name":"Ada","phone":"+234...", "intent":"purchase","notes":"needs invoice"}`
+- What it does: saves a lead to the database with optional intent and notes.
+
+### Email Summary
+- Name: `email.summary`
+- Usage: `/skill email.summary {"limit":5}`
+- What it does: fetches unread emails via IMAP and returns a concise summary.
+
 ## Add Your Own Skill
 1. Create a file under `src/skills/yourSkill.ts` exporting `{ name, run }`.
 2. Ensure `LOCAL_MODE_ENABLED=true` to allow local actions.
