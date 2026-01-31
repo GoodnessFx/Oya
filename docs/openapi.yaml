@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: Oya WhatsApp Assistant API
+  version: 1.0.0
+servers:
+  - url: https://{host}
+    variables:
+      host:
+        default: your-domain
+paths:
+  /webhook:
+    get:
+      summary: Meta challenge verification
+      responses:
+        '200':
+          description: Verified
+    post:
+      summary: WhatsApp events
+      responses:
+        '200':
+          description: Accepted
+  /stripe-webhook:
+    post:
+      summary: Stripe events
+      responses:
+        '200':
+          description: Received
+  /metrics:
+    get:
+      summary: Prometheus metrics
+      responses:
+        '200':
+          description: Metrics payload
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Ok
+  /admin/users:
+    get:
+      summary: List users (admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Users
+  /admin/queues:
+    get:
+      summary: Queue stats (admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Stats
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
