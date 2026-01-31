@@ -9,6 +9,8 @@ import { verifyMetaSignature } from './api/middleware/verifySignature';
 import { getMetrics, getContentType } from './utils/metrics';
 import { logger } from './utils/logger';
 import { adminRouter } from './api/routes/admin';
+import { telegramRouter } from './api/routes/telegram';
+import { slackEventsRouter } from './api/routes/slackEvents';
 
 const app = express();
 
@@ -46,6 +48,8 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use('/webhook', verifyMetaSignature, webhookRouter);
 app.use('/admin', adminRouter);
+app.use('/telegram-webhook', telegramRouter);
+app.use('/slack/events', slackEventsRouter);
 
 // Metrics Endpoint
 app.get('/metrics', async (req: Request, res: Response) => {
