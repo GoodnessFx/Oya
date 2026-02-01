@@ -1,0 +1,31 @@
+{
+  "object": "whatsapp_business_account",
+  "entry": [
+    {
+      "id": "123456789",
+      "changes": [
+        {
+          "value": {
+            "messaging_product": "whatsapp",
+            "metadata": {
+              "display_phone_number": "08072027335",
+              "phone_number_id": "1000000001"
+            },
+            "contacts": [{
+              "profile": { "name": "Admin User" },
+              "wa_id": "08072027335"
+            }],
+            "messages": [{
+              "from": "08072027335",
+              "id": "wamid.HBgLMtestUser",
+              "timestamp": "1675200000",
+              "text": { "body": "Hello Oya, this is the admin" },
+              "type": "text"
+            }]
+          },
+          "field": "messages"
+        }
+      ]
+    }
+  ]
+}

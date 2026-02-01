@@ -18,6 +18,15 @@ export class ClaudeService {
     messages: { role: 'user' | 'assistant'; content: string }[],
     systemPrompt: string = CLAUDE_CONFIG.systemPrompt
   ): Promise<{ content: string; inputTokens: number; outputTokens: number }> {
+    if (env.SIMULATION) {
+      logger.info('[SIMULATION] Generating mock Claude response');
+      return {
+        content: "This is a simulated AI response from Oya. I received your message: " + (messages[messages.length - 1]?.content || 'unknown'),
+        inputTokens: 10,
+        outputTokens: 20
+      };
+    }
+
     const startTime = Date.now();
     try {
       const response = await this.client.messages.create({
@@ -65,7 +74,7 @@ export class ClaudeService {
             role: 'user',
             content: [
               { type: 'text', text: prompt },
-              { type: 'image', source: { type: 'base64', media_type: image.mime_type, data: image.data.toString('base64') } },
+              { type: 'image', source: { type: 'base64', media_type: image.mime_type as any, data: image.data.toString('base64') } },
             ],
           },
         ],

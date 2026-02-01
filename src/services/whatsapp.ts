@@ -11,6 +11,10 @@ class WhatsAppService {
   };
 
   async sendText(to: string, body: string): Promise<string> {
+    if (env.SIMULATION) {
+      logger.info(`[SIMULATION] Sending WhatsApp to ${to}: ${body}`);
+      return 'mock-msg-id';
+    }
     try {
       const response = await axios.post(
         `${this.baseUrl}/messages`,
@@ -31,6 +35,10 @@ class WhatsAppService {
   }
 
   async markAsRead(messageId: string): Promise<void> {
+    if (env.SIMULATION) {
+      logger.info(`[SIMULATION] Mark message ${messageId} as read`);
+      return;
+    }
     try {
       await axios.post(
         `${this.baseUrl}/messages`,

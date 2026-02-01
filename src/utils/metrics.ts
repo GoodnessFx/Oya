@@ -50,7 +50,7 @@ export const metrics = {
 };
 
 // Register custom metrics
-Object.values(metrics).forEach((metric) => register.registerMetric(metric));
+Object.values(metrics).forEach((metric) => register.registerMetric(metric as any));
 
 export const getMetrics = async () => {
   return register.metrics();

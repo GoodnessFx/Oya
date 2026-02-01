@@ -41,7 +41,8 @@ const envSchema = z.object({
   IMAP_TLS: z.string().optional(),
   
   JWT_SECRET: z.string().min(32),
-  ENCRYPTION_KEY: z.string().length(64).or(z.string().length(32)), // 32 bytes hex = 64 chars, or raw 32 chars if ascii? prompt said 32 byte hex string usually.
+  ENCRYPTION_KEY: z.string().length(64).or(z.string().length(32)),
+  SIMULATION: z.string().optional().transform(v => v === 'true'),
 });
 
 const _env = envSchema.safeParse(process.env);

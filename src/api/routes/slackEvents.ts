@@ -11,7 +11,7 @@ router.post('/', async (req: Request, res: Response) => {
   const sig = req.headers['x-slack-signature'] as string;
   const raw = (req as any).rawBody as string;
   const base = `v0:${ts}:${raw}`;
-  const hmac = crypto.createHmac('sha256', env.SLACK_SIGNING_SECRET).update(base).digest('hex');
+  const hmac = crypto.createHmac('sha256', env.SLACK_SIGNING_SECRET || '').update(base).digest('hex');
   const expected = `v0=${hmac}`;
   if (expected !== sig) return res.sendStatus(401);
   const body = req.body;

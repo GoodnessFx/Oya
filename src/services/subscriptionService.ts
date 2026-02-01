@@ -5,7 +5,7 @@ import { logger } from '../utils/logger';
 import { TIERS } from '../config/constants';
 
 const stripe = new Stripe(env.STRIPE_SECRET_KEY, {
-  apiVersion: '2025-01-27.acacia', // Latest api version or safe default
+  apiVersion: '2025-01-27.acacia' as any, // Latest api version or safe default
 });
 
 export class SubscriptionService {

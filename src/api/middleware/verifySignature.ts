@@ -5,6 +5,11 @@ import { logger } from '../../utils/logger';
 import { AppError } from '../../utils/AppError';
 
 export const verifyMetaSignature = (req: Request, res: Response, next: NextFunction) => {
+  if (env.SIMULATION) {
+    logger.info('Skipping Meta signature verification in Simulation mode');
+    return next();
+  }
+
   try {
     const signature = req.header('X-Hub-Signature-256') || '';
     const body = (req as any).rawBody || JSON.stringify(req.body);
